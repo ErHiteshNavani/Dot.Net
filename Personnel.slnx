@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Personnel.Contracts/Personnel.Contracts.csproj" />
+    <Project Path="src/Personnel.Service/Personnel.Service.csproj" />
+    <Project Path="src/Personnel.Api/Personnel.Api.csproj" />
+  </Folder>
+  <Folder Name="/deploy/">
+    <File Path="docker-compose.yml" />
+    <File Path="k8s/kustomization.yaml" />
+  </Folder>
+</Solution>

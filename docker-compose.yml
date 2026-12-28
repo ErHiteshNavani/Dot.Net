@@ -1,0 +1,39 @@
+name: personnel
+
+services:
+  personnel-service:
+    image: personnel-service:1.0
+    build:
+      context: .
+      dockerfile: src/Personnel.Service/Dockerfile
+    environment:
+      ConnectionStrings__Personnel: Data Source=/data/personnel.db
+    volumes:
+      - personnel-data:/data
+    restart: unless-stopped
+
+  personnel-api:
+    image: personnel-api:1.0
+    build:
+      context: .
+      dockerfile: src/Personnel.Api/Dockerfile
+    environment:
+      PersonnelService__BaseUrl: http://personnel-service:8080
+    ports:
+      - "127.0.0.1:5100:8080"
+    depends_on:
+      - personnel-service
+    restart: unless-stopped
+
+  personnel-ui:
+    image: personnel-ui:1.0
+    build:
+      context: src/personnel-ui
+    ports:
+      - "127.0.0.1:3000:8080"
+    depends_on:
+      - personnel-api
+    restart: unless-stopped
+
+volumes:
+  personnel-data:
