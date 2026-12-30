@@ -24,7 +24,7 @@ A person who is an employee cannot be deleted until the employee record is remov
 ## Run locally
 
 Needs the .NET 10 SDK or newer, the ASP.NET Core 10 runtime and Node 22.12 or newer.
-Start the three parts in this order, each in its own terminal opened in this folder (`Dot.Net`).
+Start the three parts in this order, each in its own terminal opened in this folder (`DockerSamples/Basic`).
 
 1. Microservice, on port 5101:
 
