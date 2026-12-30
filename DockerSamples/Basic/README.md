@@ -50,18 +50,70 @@ npm --prefix src/personnel-ui run dev
 
 Open http://localhost:5173.
 
-The local and Docker setups both use port 5100, so run only one at a time.
+## Debug in Visual Studio
+
+1. If the Docker containers are running, stop them:
+
+```powershell
+docker compose stop
+```
+
+2. Open `Personnel.slnx` in Visual Studio.
+3. Right-click the solution, choose **Configure Startup Projects** > **Multiple startup projects**,
+   and set `Personnel.Service` and `Personnel.Api` to **Start**.
+4. Set your breakpoints and press **F5**.
+5. Start the UI in a terminal opened in this folder:
+
+```powershell
+npm --prefix src/personnel-ui run dev
+```
+
+6. Open http://localhost:5173. To debug the React code, press **F12** in the browser and set
+   breakpoints in the **Sources** tab.
+
+Press **Shift+F5** to stop debugging, and **Ctrl+C** in the terminal to stop the UI.
+
+## Database
+
+The local setup (`dotnet run` or Visual Studio) and Docker share one SQLite file,
+`C:\dbs\personnel\personnel.db`. The local path is in
+`src/Personnel.Service/appsettings.Development.json`, the Docker one in `docker-compose.yml`.
+
+**Run only one setup at a time.** SQLite cannot safely be written from Windows and a container at once,
+and both use port 5100. Stop debugging before `docker compose start`, and run
+`docker compose stop` before debugging.
 
 ## Run with Docker
 
-Start Docker Desktop, then:
+Stop debugging in Visual Studio and start Docker Desktop. The first time, and after changing
+code, build and start the containers:
 
 ```powershell
 docker compose up --build -d
 ```
 
 UI: http://localhost:3000. API: http://localhost:5100/api/persons.
-`docker compose down` stops it and keeps the data; adding `-v` deletes the data.
+
+To stop the containers but keep them:
+
+```powershell
+docker compose stop
+```
+
+To start them again:
+
+```powershell
+docker compose start
+```
+
+To see the logs:
+
+```powershell
+docker compose logs -f
+```
+
+`docker compose down` stops the app and removes the containers. The data stays in `C:\dbs\personnel`.
+Breakpoints are unreliable in Docker because the images are Release builds, so debug in Visual Studio.
 
 ## Run on Kubernetes
 

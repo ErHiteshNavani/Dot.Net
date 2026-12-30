@@ -9,7 +9,8 @@ services:
     environment:
       ConnectionStrings__Personnel: Data Source=/data/personnel.db
     volumes:
-      - personnel-data:/data
+      # Same file the Visual Studio debugger uses. Do not run both at the same time.
+      - C:/dbs/personnel:/data
     restart: unless-stopped
 
   personnel-api:
@@ -35,5 +36,3 @@ services:
       - personnel-api
     restart: unless-stopped
 
-volumes:
-  personnel-data:
