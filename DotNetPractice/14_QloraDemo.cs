@@ -6,8 +6,10 @@ public static class QloraDemo
 {
     public static void Run(string[] args)
     {
-        const int Size = 64, Rank = 8, Epochs = 500;
-        const double LearningRate = 0.02;
+        const int Size = 64;     // rows and columns of the frozen weight matrix
+        const int Rank = 8;      // width of the small LoRA matrices A and B (higher = can learn more, more weights to train)
+        const int Epochs = 500;  // how many training rounds are run
+        const double LearningRate = 0.02;   // how big each weight update is
         var random = new Random(1);
 
         var original = Matrix(Size, Size, () => random.NextDouble() - 0.5);

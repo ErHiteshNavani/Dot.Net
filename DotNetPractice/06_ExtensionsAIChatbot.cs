@@ -1,7 +1,7 @@
 // 6_basicChatbotExtensionsAI.cs - the chatbot of 4 built with a library, as 6 does with LangChain.
 // Microsoft.Extensions.AI gives common interfaces (IChatClient, IEmbeddingGenerator). The two small classes at the
 // bottom implement them (Ollama for embeddings, Gemini for chat), so another provider can be swapped in without other changes.
-// Needs GEMINI_API_KEY for the answers and all-minilm in Ollama.
+// Needs GEMINI_API_KEY for the answers and nomic-embed-text in Ollama.
 using Microsoft.Extensions.AI;
 
 namespace DotNetPractice;

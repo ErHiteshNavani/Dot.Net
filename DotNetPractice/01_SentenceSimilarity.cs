@@ -1,5 +1,5 @@
 // 1_sentenceSimilarity.cs - turns two sentences into vectors and shows how close they are.
-// Needs an embedding model in Ollama:  ollama pull all-minilm
+// Needs an embedding model in Ollama:  ollama pull nomic-embed-text
 namespace DotNetPractice;
 
 public static class SentenceSimilarity
@@ -17,7 +17,8 @@ public static class SentenceSimilarity
 				break;
 
 			var vectors = await Ollama.EmbedAsync([first, second]);
-			float[] x = vectors[0], y = vectors[1];
+			float[] x = vectors[0];
+			float[] y = vectors[1];
 
 			double dot = x.Zip(y, (p, q) => (double)p * q).Sum();
 			double cosine = dot / (Length(x) * Length(y));

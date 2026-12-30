@@ -1,5 +1,5 @@
 // 2_hybridSimilarity.cs - dense (meaning) + sparse (keyword, BM25) similarity of two sentences.
-// Needs an embedding model in Ollama:  ollama pull all-minilm
+// Needs an embedding model in Ollama:  ollama pull nomic-embed-text
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
@@ -9,7 +9,9 @@ public static class HybridSimilarity
 {
 	public static async Task RunAsync(string[] args)
 	{
-		const double DenseWeight = 0.5, K1 = 1.5, B = 0.75;
+		const double DenseWeight = 0.5;   // share of the meaning (dense) score in the hybrid score; the keyword score gets the rest
+		const double K1 = 1.5;            // BM25: how much a repeated word keeps adding weight (higher = repeats count more)
+		const double B = 0.75;            // BM25: how strongly longer sentences are penalised (0 = not at all, 1 = fully)
 		var stopWords = "a an and are as at be by for from has have in is it its of on or that the their this to was were which with".Split(' ').ToHashSet();
 
 		while (true)
@@ -32,7 +34,8 @@ public static class HybridSimilarity
 				vectors[1].Select((v, i) => (i, v)).ToDictionary(p => p.i.ToString(), p => (double)p.v)));
 
 			// Sparse: cosine similarity of the BM25 word weights; only shared words count.
-			string[] words1 = Tokenize(first), words2 = Tokenize(second);
+			string[] words1 = Tokenize(first);
+			string[] words2 = Tokenize(second);
 			double average = Math.Max(1, (words1.Length + words2.Length) / 2.0);
 			var weights1 = Weigh(words1, average);
 			var weights2 = Weigh(words2, average);

@@ -47,7 +47,7 @@ public static class AsyncCrud
 
     class PersonRepository(Person[] seed)
     {
-        static readonly TimeSpan Delay = TimeSpan.FromSeconds(1);        // pretends to be a slow database
+        static readonly TimeSpan Delay = TimeSpan.FromSeconds(1);        // wait added to every read and change, to act like a slow database
         readonly Dictionary<int, Person> persons = seed.ToDictionary(p => p.Id);
         readonly SemaphoreSlim changes = new(1);                         // one change at a time (like asyncio.Lock)
 

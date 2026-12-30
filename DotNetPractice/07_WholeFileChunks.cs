@@ -1,5 +1,5 @@
 // 7_wholeFileChunks.cs - one chunk per file, saved to Data/wholeFiles.json, with a menu to work with them.
-// Needs an embedding model in Ollama:  ollama pull all-minilm
+// Needs an embedding model in Ollama:  ollama pull nomic-embed-text
 using System.Text.Json;
 using System.Text.RegularExpressions;
 

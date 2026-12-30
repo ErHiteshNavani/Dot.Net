@@ -6,6 +6,7 @@ namespace DotNetPractice;
 // The API key is read from the environment variable GEMINI_API_KEY (or GOOGLE_API_KEY); it is never stored in the code.
 public static class Gemini
 {
+    // Gemini model that writes the chat answers (programs 4, 6 and 10).
     public const string Model = "gemini-3.5-flash-lite";
 
     public static async Task<string> AskAsync(string prompt)
