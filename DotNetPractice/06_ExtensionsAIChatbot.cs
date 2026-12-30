@@ -1,7 +1,7 @@
 // 6_basicChatbotExtensionsAI.cs - the chatbot of 4 built with a library, as 6 does with LangChain.
 // Microsoft.Extensions.AI gives common interfaces (IChatClient, IEmbeddingGenerator). The two small classes at the
-// bottom implement them with the ollama command line, so another provider can be swapped in without other changes.
-// Needs llama3.1:8b and all-minilm in Ollama.
+// bottom implement them (Ollama for embeddings, Gemini for chat), so another provider can be swapped in without other changes.
+// Needs GEMINI_API_KEY for the answers and all-minilm in Ollama.
 using Microsoft.Extensions.AI;
 
 namespace DotNetPractice;
@@ -11,7 +11,7 @@ public static class ExtensionsAIChatbot
     public static async Task RunAsync(string[] args)
     {
         IEmbeddingGenerator<string, Embedding<float>> embedder = new OllamaEmbedder();
-        IChatClient chat = new OllamaChat();
+        IChatClient chat = new GeminiChat();
 
         var input = Path.Combine(Paths.Root, "..", "..", "PythonPractice", "InputSeedFiles");
         var chunks = Directory.GetFiles(input, "*.txt")
@@ -54,14 +54,14 @@ public static class ExtensionsAIChatbot
         public void Dispose() { }
     }
 
-    class OllamaChat : IChatClient
+    class GeminiChat : IChatClient
     {
-        // The command line takes one text, so the whole conversation is written into it.
+        // Gemini.AskAsync takes one text, so the whole conversation is written into it.
         public async Task<ChatResponse> GetResponseAsync(
             IEnumerable<ChatMessage> messages, ChatOptions? options = null, CancellationToken cancellationToken = default)
         {
             var prompt = string.Join("\n\n", messages.Select(m => $"{m.Role}: {m.Text}")) + "\n\nassistant:";
-            return new ChatResponse(new ChatMessage(ChatRole.Assistant, await Ollama.AskAsync(prompt)));
+            return new ChatResponse(new ChatMessage(ChatRole.Assistant, await Gemini.AskAsync(prompt)));
         }
 
         public IAsyncEnumerable<ChatResponseUpdate> GetStreamingResponseAsync(

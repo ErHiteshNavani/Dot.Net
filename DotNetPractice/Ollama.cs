@@ -4,15 +4,11 @@ using System.Text.Json;
 
 namespace DotNetPractice;
 
-// Talks to the models with the "ollama" command line program:
+// Gets embeddings with the "ollama" command line program:
 // the text is written to its console input and the result is read from its console output.
 public static class Ollama
 {
-    public const string ChatModel = "llama3.1:8b";
     public static readonly string EmbedModel = Environment.GetEnvironmentVariable("EMBED_MODEL") ?? "all-minilm";
-
-    public static async Task<string> AskAsync(string prompt) =>
-        await RunAsync(prompt, "run", "--nowordwrap", ChatModel);
 
     // For an embedding model "ollama run" prints the vector as a list of numbers.
     public static async Task<float[]> EmbedAsync(string text) =>

@@ -1,5 +1,5 @@
 // 10_transformer.cs - ask a chat model a question about a given context.
-// Needs llama3.1:8b in Ollama.
+// Needs the GEMINI_API_KEY environment variable.
 namespace DotNetPractice;
 
 public static class Transformer
@@ -12,7 +12,7 @@ public static class Transformer
         var question = Console.ReadLine()?.Trim();
         if (string.IsNullOrEmpty(question)) question = "How do transformers process tokens?";
 
-        var answer = await Ollama.AskAsync($"Answer in one sentence using only the context.\n\nContext: {context}\nQuestion: {question}");
+        var answer = await Gemini.AskAsync($"Answer in one sentence using only the context.\n\nContext: {context}\nQuestion: {question}");
         Console.WriteLine($"Answer  : {answer}");
     }
 }

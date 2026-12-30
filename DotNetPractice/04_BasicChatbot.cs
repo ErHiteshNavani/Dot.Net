@@ -3,7 +3,7 @@
 //   2. Turn every chunk into a vector and save the index to Data/index.json.
 //   3. For a question: dense search + keyword search, fused with Reciprocal Rank Fusion (RRF).
 //   4. Send the best chunks and the question to an LLM.
-// Needs llama3.1:8b and an embedding model in Ollama:  ollama pull all-minilm
+// Needs GEMINI_API_KEY for the answers and an embedding model in Ollama:  ollama pull all-minilm
 using System.Text.Json;
 using System.Text.RegularExpressions;
 
@@ -54,7 +54,7 @@ public static class BasicChatbot
             var prompt = "Answer using ONLY the context chunks and cite them like [1].\n" +
                          string.Concat(history.Select(t => $"Earlier question: {t.Question}\nEarlier answer: {t.Answer}\n")) +
                          $"\nContext:\n{context}\n\nQuestion: {question}";
-            var answer = await Ollama.AskAsync(prompt);
+            var answer = await Gemini.AskAsync(prompt);
             history.Add((question, answer));
             Console.WriteLine($"\n{answer}");
         }
