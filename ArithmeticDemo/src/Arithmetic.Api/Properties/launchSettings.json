@@ -1,0 +1,14 @@
+{
+  "profiles": {
+    "Server1": {
+      "commandName": "Project",
+      "applicationUrl": "http://localhost:5101",
+      "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development", "ServerName": "Server1" }
+    },
+    "Server2": {
+      "commandName": "Project",
+      "applicationUrl": "http://localhost:5102",
+      "environmentVariables": { "ASPNETCORE_ENVIRONMENT": "Development", "ServerName": "Server2" }
+    }
+  }
+}

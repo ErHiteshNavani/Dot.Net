@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Arithmetic.Api/Arithmetic.Api.csproj" />
+    <Project Path="src/Arithmetic.Gateway/Arithmetic.Gateway.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Arithmetic.Tests/Arithmetic.Tests.csproj" />
+  </Folder>
+</Solution>
